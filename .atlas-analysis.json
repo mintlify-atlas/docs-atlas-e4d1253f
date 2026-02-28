@@ -1,0 +1,107 @@
+{
+  "projectType": "api-service",
+  "projectName": "Hyre Worker",
+  "projectDescription": "NestJS background worker service for automated booking management with queue-based notifications, reminders, and payment processing.",
+  "theme": "aspen",
+  "primaryColor": "#2563eb",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/architecture",
+              "concepts/queue-system",
+              "concepts/scheduling",
+              "concepts/modules"
+            ]
+          },
+          {
+            "group": "Modules",
+            "pages": [
+              "modules/notification",
+              "modules/reminder",
+              "modules/status-change",
+              "modules/payment",
+              "modules/referral",
+              "modules/database",
+              "modules/flutterwave"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/docker",
+              "deployment/fly-io",
+              "deployment/environment-variables"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/testing",
+              "development/code-quality",
+              "development/contributing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/health",
+              "api/job-triggers",
+              "api/queue-monitoring"
+            ]
+          },
+          {
+            "group": "Queue Jobs",
+            "pages": [
+              "api/jobs/reminders",
+              "api/jobs/status-updates",
+              "api/jobs/notifications",
+              "api/jobs/referrals"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-channel notifications (email via Resend, WhatsApp via Twilio)",
+    "Smart time-based booking reminders with 1-hour advance notice",
+    "Automatic booking lifecycle transitions (Confirmed → Active → Completed)",
+    "Automated fleet owner payouts via Flutterwave after booking completion",
+    "Referral reward processing with configurable release conditions",
+    "Real-time Bull Board dashboard for queue monitoring and management",
+    "BullMQ-based distributed job queue system with Redis",
+    "Comprehensive retry logic with exponential backoff for failed jobs"
+  ],
+  "publicApiSurface": [
+    "GET /health - Service health monitoring",
+    "GET /queues - Bull Board queue monitoring dashboard",
+    "POST /job/trigger/start-reminders - Manually trigger booking start reminders",
+    "POST /job/trigger/end-reminders - Manually trigger booking end reminders",
+    "POST /job/trigger/activate-bookings - Manually trigger CONFIRMED → ACTIVE status updates",
+    "POST /job/trigger/complete-bookings - Manually trigger ACTIVE → COMPLETED status updates",
+    "notifications-queue - Multi-channel notification delivery",
+    "reminders-queue - Booking reminder processing",
+    "status-updates-queue - Booking status transition handling",
+    "referral-queue - Referral reward processing"
+  ]
+}
